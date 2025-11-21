@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Reviews | Hamza Biryani & Pakwan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+  <div class="logo">🍽️ Hamza Biryani</div>
+  <input type="checkbox" id="menu-toggle">
+  <label for="menu-toggle" class="hamburger">&#9776;</label>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../menu/index.html">Menu</a></li>
+    <li><a href="reviews.html" class="active">Reviews</a></li>
+    <li><a href="../contact/index.html">Contact</a></li>
+    <li><a href="https://wa.me/923001112223" target="_blank" class="order-btn">Order Now</a></li>
+  </ul>
+</nav>
+
+
+  <header class="review-hero">
+    <h1>What Our Customers Say</h1>
+    <p>Real feedback from real food lovers!</p>
+  </header>
+
+  <section class="reviews">
+    <div class="review">
+      <h3>Ali Raza</h3>
+      <p>"Chicken Biryani was absolutely amazing, full of flavor and perfectly cooked!"</p>
+      <span>⭐⭐⭐⭐⭐</span>
+    </div>
+    <div class="review">
+      <h3>Sana Khan</h3>
+      <p>"Loved the BBQ platter, especially the Malai Boti – juicy and creamy!"</p>
+      <span>⭐⭐⭐⭐</span>
+    </div>
+    <div class="review">
+      <h3>Ahmed Sheikh</h3>
+      <p>"The dessert section was a sweet surprise. Rasmalai is a must-try!"</p>
+      <span>⭐⭐⭐⭐⭐</span>
+    </div>
+  </section>
+
+  <section class="submit-review">
+    <h2>Leave a Review</h2>
+    <form onsubmit="sendReview(event)">
+      <input type="text" id="name" placeholder="Your Name" required />
+      <textarea id="message" rows="4" placeholder="Write your review..." required></textarea>
+      <button type="submit">Submit Review</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Hamza Biryani & Pakwan Center. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function sendReview(event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value;
+      const message = document.getElementById("message").value;
+      const whatsappUrl = `https://wa.me/923001112223?text=New%20Review%20from%20${encodeURIComponent(name)}:%0A${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, "_blank");
+    }
+  </script>
+
+</body>
+</html>

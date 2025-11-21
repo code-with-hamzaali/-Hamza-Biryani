@@ -1,0 +1,455 @@
+/* === Reset & Fonts === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* === Navbar === */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 15px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  z-index: 999;
+}
+
+.logo {
+  font-family: 'Great Vibes', cursive;
+  font-size: 32px;
+  color: #e91e63;
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+  color: #e91e63;
+}
+
+.order-btn {
+  background: #e91e63;
+  color: white !important;
+  padding: 8px 18px;
+  border-radius: 25px;
+  transition: 0.3s;
+}
+
+.order-btn:hover {
+  background: #c2185b;
+}
+
+/* === Hamburger Menu === */
+#menu-toggle {
+  display: none;
+}
+.hamburger {
+  display: none;
+  font-size: 26px;
+  color: white;
+  cursor: pointer;
+}
+
+/* === Hero Section === */
+.hero {
+  height: 100vh;
+  background: url('https://i.ibb.co/NYMb4gr/biryani-bg.jpg') center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 70px;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%;
+  width: 100%;
+  background: rgba(0,0,0,0.4);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+  padding: 20px;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.hero-content p {
+  font-size: 1.3rem;
+  margin-bottom: 25px;
+}
+
+.btn-primary {
+  padding: 12px 28px;
+  background: #e91e63;
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 30px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background: #c2185b;
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    background: rgba(0,0,0,0.8);
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    display: none;
+  }
+
+  #menu-toggle:checked + .hamburger + .nav-links {
+    display: flex;
+  }
+
+  .hamburger {
+    display: block;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+}
+/* === Reset & Base === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #fefefe;
+  color: #333;
+  scroll-behavior: smooth;
+}
+
+/* === Navbar === */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 15px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  z-index: 1000;
+}
+.logo {
+  font-family: 'Great Vibes', cursive;
+  font-size: 32px;
+  color: #e91e63;
+  font-weight: bold;
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+.nav-links li a {
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+.nav-links li a:hover {
+  color: #e91e63;
+}
+.order-btn {
+  background: #e91e63;
+  color: white !important;
+  padding: 8px 18px;
+  border-radius: 25px;
+  transition: 0.3s;
+}
+.order-btn:hover {
+  background: #c2185b;
+}
+#menu-toggle {
+  display: none;
+}
+.hamburger {
+  display: none;
+  font-size: 26px;
+  color: white;
+  cursor: pointer;
+}
+
+.about-vip {
+  position: relative;
+  background: url('./ai-generated-chicken-biryani-served-on-a-plate-photo.jpg') center/cover no-repeat;
+  padding: 100px 20px;
+  color: #fff;
+  text-align: center;
+}
+
+.about-overlay {
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 80px 30px;
+  border-radius: 12px;
+}
+
+.about-container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  color: #ffcccb;
+  margin-bottom: 25px;
+  font-family: 'Great Vibes', cursive;
+}
+
+.about-vip .intro {
+  font-size: 1.2rem;
+  margin-bottom: 40px;
+  line-height: 1.7;
+}
+
+.about-features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.feature-box {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 25px;
+  border-radius: 16px;
+  backdrop-filter: blur(8px);
+  transition: transform 0.3s;
+}
+
+.feature-box:hover {
+  transform: translateY(-10px);
+}
+
+.feature-box img {
+  width: 60px;
+  margin-bottom: 15px;
+}
+
+.feature-box h3 {
+  font-size: 1.3rem;
+  color: #ffcccb;
+  margin-bottom: 10px;
+}
+
+.feature-box p {
+  font-size: 1rem;
+  color: #eee;
+}
+
+.closing-line {
+  font-size: 1.2rem;
+  color: #ffd6e0;
+  font-style: italic;
+}
+
+.about-extra {
+  margin-top: 40px;
+  text-align: left;
+  color: #fff;
+}
+
+.about-extra h3 {
+  font-size: 1.6rem;
+  margin-bottom: 15px;
+  color: #ffb6c1;
+}
+
+.about-extra p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 25px;
+  color: #eee;
+}
+
+.about-highlights {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 30px;
+}
+
+.about-highlights li {
+  padding: 8px 0;
+  font-size: 1rem;
+  color: #ddd;
+  position: relative;
+  padding-left: 20px;
+}
+
+.about-highlights li::before {
+  content: '✔';
+  color: #e91e63;
+  position: absolute;
+  left: 0;
+}
+
+blockquote {
+  font-style: italic;
+  color: #ffddee;
+  border-left: 4px solid #e91e63;
+  padding-left: 15px;
+  margin: 20px 0;
+}
+
+.final-urdu {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #fff;
+  margin-top: 30px;
+  line-height: 1.7;
+}
+.about-container {
+  padding: 100px 30px 60px;
+  background: #fef5f8;
+  text-align: center;
+}
+
+.about-container h1 {
+  font-size: 2.5rem;
+  color: #e91e63;
+  margin-bottom: 20px;
+}
+
+.about-container p {
+  max-width: 900px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: #444;
+}
+
+/* About Extra Section */
+.about-extra {
+  margin-top: 40px;
+  text-align: left;
+  color: #444;
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.about-extra h3 {
+  font-size: 1.6rem;
+  margin: 25px 0 15px;
+  color: #e91e63;
+}
+
+.about-extra p {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.about-highlights {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 30px;
+}
+
+.about-highlights li {
+  padding: 8px 0;
+  font-size: 1rem;
+  color: #333;
+  position: relative;
+  padding-left: 24px;
+}
+
+.about-highlights li::before {
+  content: '✔';
+  color: #e91e63;
+  position: absolute;
+  left: 0;
+}
+
+blockquote {
+  font-style: italic;
+  color: #c2185b;
+  border-left: 4px solid #e91e63;
+  padding-left: 15px;
+  margin: 20px 0;
+}
+
+.final-urdu {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #111;
+  margin-top: 30px;
+  line-height: 1.7;
+  direction: rtl;
+  text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .about-container h1 {
+    font-size: 2rem;
+  }
+
+  .about-extra h3 {
+    font-size: 1.4rem;
+  }
+
+  .about-extra p,
+  .about-highlights li {
+    font-size: 0.95rem;
+  }
+
+  .final-urdu {
+    font-size: 1rem;
+    text-align: center;
+  }
+}
+
+
+/* === Footer === */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #222;
+  color: #eee;
+}

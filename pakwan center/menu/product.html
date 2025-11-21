@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Details</title>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fff;
+      color: #333;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .product-card {
+      background: #fafafa;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      transition: 0.3s;
+      max-width: 500px;
+      margin: auto;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: auto;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+      color: #e91e63;
+    }
+
+    p {
+      font-size: 16px;
+      margin-bottom: 10px;
+      color: #555;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 10px 24px;
+      border: none;
+      border-radius: 25px;
+      background-color: #e91e63;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background-color: #c2185b;
+    }
+
+    .back-btn {
+      background-color: #555;
+    }
+
+    .back-btn:hover {
+      background-color: #333;
+    }
+
+    @media (max-width: 600px) {
+      .product-card {
+        padding: 15px;
+      }
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="product-card" id="productDetails">
+      <!-- JS will insert content here -->
+    </div>
+    <div class="buttons">
+      <a href="index.html" class="btn back-btn">⬅️ Back to Menu</a>
+      <a id="whatsappBtn" class="btn" target="_blank">🛒 Order via WhatsApp</a>
+    </div>
+  </div>
+
+  <script>
+    const products = {
+      "Chicken Biryani": {
+        img: "img/Chicken Biryani.jpg",
+        price: "Rs. 250",
+        desc: "Spicy and aromatic biryani made with tender chicken and long-grain rice."
+      },
+      "Beef Biryani": {
+        img: "img/beef  biryani.jpg",
+        price: "Rs. 280",
+        desc: "Slow-cooked beef biryani with rich spices and deep flavors."
+      },
+      "Yakhni Pulao": {
+        img: "img/Yakhni Pulao.jpeg",
+        price: "Rs. 300",
+        desc: "Flavorful rice cooked in mutton broth with whole spices and tender meat."
+      },
+      "Sweet Zarda": {
+        img: "img/Zarda.jpg",
+        price: "Rs. 120",
+        desc: "Traditional yellow sweet rice with dry fruits and khoya topping."
+      },
+      "Chicken Tikka (Leg)": {
+        img: "img/Chicken Tikka (Leg).jpg",
+        price: "Rs. 220",
+        desc: "Spicy, juicy chicken leg grilled over charcoal with tangy masala."
+      },
+      "Malai Boti": {
+        img: "img/Malai Boti.jpg",
+        price: "Rs. 320",
+        desc: "Cream-marinated chicken cubes grilled to tender perfection. Melts in mouth!"
+      },
+      "BBQ Platter": {
+        img: "img/BBQ Platter2.webp",
+        price: "Rs. 650",
+        desc: "A mix of seekh kebab, malai boti, and chicken tikka, served with chutney."
+      },
+      "Mutton Karahi": {
+        img: "img/Mutton Karahi.jpg",
+        price: "Rs. 450",
+        desc: "Juicy mutton pieces cooked in traditional tomato-based spicy karahi style."
+      },
+      "Bun Kabab": {
+        img: "img/Bun Kabab.jpg",
+        price: "Rs. 100",
+        desc: "Famous street-style bun stuffed with spicy shami kabab, egg, and chutney."
+      },
+      "Chicken Roll Paratha": {
+        img: "img/Chicken Roll Paratha.jpg",
+        price: "Rs. 150",
+        desc: "Succulent chicken chunks wrapped in a crispy paratha with chutney."
+      },
+      "Chicken Club Sandwich": {
+        img: "img/Chicken Club Sandwich.jpeg",
+        price: "Rs. 250",
+        desc: "Triple-layer sandwich with chicken, cheese, egg, and fresh veggies."
+      },
+      "Shami Kebab": {
+        img: "img/Shami Kebab.jpg",
+        price: "Rs. 180 (4 pcs)",
+        desc: "Delicious minced beef patties blended with lentils and spices, shallow fried."
+      },
+      "French Fries": {
+        img: "img/French Fries.webp",
+        price: "Rs. 120",
+        desc: "Golden, crispy potato fries served with ketchup and garlic mayo."
+      },
+      "Rasmalai": {
+        img: "img/Rasmalai.jpeg",
+        price: "Rs. 100",
+        desc: "Soft cheese balls soaked in cardamom-flavored creamy milk."
+      },
+      "Desi Kheer": {
+        img: "img/Kheer.jpg",
+        price: "Rs. 90",
+        desc: "Creamy rice pudding slow-cooked in milk, flavored with cardamom and dry fruits."
+      },
+      "Falooda": {
+        img: "img/Falooda.jpg",
+        price: "Rs. 150",
+        desc: "Chilled sweet rose milk dessert with ice cream, basil seeds, and vermicelli."
+      },
+      "Dahi Bhalay": {
+        img: "img/Dahi Bhalay.webp",
+        price: "Rs. 100",
+        desc: "Soft lentil dumplings soaked in creamy yogurt and tangy tamarind chutney."
+      },
+      "Chana Chaat": {
+        img: "img/Chana Chaat.jpg",
+        price: "Rs. 120",
+        desc: "A refreshing mix of chickpeas, potatoes, onions, and chutneys topped with papri."
+      }
+    };
+
+    const query = new URLSearchParams(window.location.search);
+    const itemName = query.get('item');
+    const product = products[itemName];
+
+    if (product) {
+      document.getElementById('productDetails').innerHTML = `
+        <img src="${product.img}" alt="${itemName}" />
+        <h1>${itemName}</h1>
+        <p>${product.desc}</p>
+        <div class="price">${product.price}</div>
+      `;
+
+      const whatsappLink = `https://wa.me/923001112223?text=Hi%2C%20I%20want%20to%20order%20${encodeURIComponent(itemName)}%20(${product.price})`;
+      document.getElementById("whatsappBtn").href = whatsappLink;
+    } else {
+      document.getElementById('productDetails').innerHTML = `
+        <h1>Product not found!</h1>
+        <p>Please go back and try again.</p>
+      `;
+      document.getElementById("whatsappBtn").style.display = "none";
+    }
+  </script>
+</body>
+</html>
